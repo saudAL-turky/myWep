@@ -1,0 +1,107 @@
+
+<?php
+
+include './inc/db.php';
+include './inc/form.php';
+include './inc/select.php';
+include './inc/db_close.php';
+
+/*
+if (isset($_POST['submit'])) {
+    $firstname = mysqli_real_escape_string($conn, $_POST['firstname']);
+    $lastname  = mysqli_real_escape_string($conn, $_POST['lastname']);
+    $email     = mysqli_real_escape_string($conn, $_POST['email']);
+
+    $sql = "INSERT INTO users (firstname, lastname, email) VALUES ('$firstname', '$lastname', '$email')";
+    mysqli_query($conn, $sql);
+}
+*/
+
+
+?>
+<?php include_once './parts/header.php'; ?>
+
+
+<div class="text-right">
+<div class="col-md-5 p-lg-5 mx-auto my-5">
+
+<h1 class="display-4 fw-normal">برنامج الفائز</h1>
+
+<p class="lead fw-normal">
+    باقي على فتح التسجيل
+
+</p>
+<p class="lead fw-normal">
+    للسحب على نسخة مجانيه من برنامج الفائز
+</p>
+
+<a class="btn btn-outline-secondary" href="a">Coming soon</a>
+
+</div>
+
+
+<ul class="list-group list-group-flush" align="right" >
+  <li class="list-group-item">يجب متابعة الحساب للمشاركة في المسابقة</li>
+  <li class="list-group-item"> إعادة نشر الإعلان (ريتويت / مشاركة) شرط أساسي للدخول في السحب</li>
+  <li class="list-group-item">وضع إعجاب على منشور المسابقة</li>
+  <li class="list-group-item">يحق للإدارة استبعاد أي مشاركة مخالفة للشروط</li>
+  <li class="list-group-item">يجب أن تكون المعلومات المقدمة صحيحة لضمان استلام الجائزة</li>
+</ul>
+
+
+
+
+
+<form class="mt-5" action="index.php" method="POST" >
+    <h3 align="center" dir="rtl" > الرجاء ادخل معلوماتك</h3>
+  <div class="mb-3" align="right" dir="rtl">
+    <label for="exampleInputEmail1" class="form-label">الاسم الاول</label>
+    <input type="text" name="firstname" class="form-control" id="exampleInputEmail1" value=" <?php echo"$firstname"  ?> " aria-describedby="emailHelp">
+    <div id="emailHelp" class="form-text error" >  <?php       echo $errors ['firstnameError']   ?> </div>
+  </div>
+  
+
+  <div class="mb-3" align="right" dir="rtl">
+    <label for="exampleInputEmail1" class="form-label">الاسم الاخير</label>
+    <input type="text" name="lastname" class="form-control" id="exampleInputEmail1"value=" <?php echo"$lastname"  ?>"  aria-describedby="emailHelp">
+    <div id="emailHelp" class="form-text error "><?php  echo $errors ['lastnameError'] ?></div>
+  </div>
+
+
+  <div class="mb-3" align="right" dir="rtl">
+    <label for="exampleInputEmail1" class="form-label">الايميل</label>
+    <input type="text" name="email" class="form-control" id="exampleInputEmail1" value=" <?php echo" $email"  ?>" aria-describedby="emailHelp">
+    <div align="right" id="emailHelp" class="form-text error"  > <?php  echo $errors [ 'emailError']  ?></div>
+
+  </div>
+<div align="right">
+            <button name="submit" type="submit" class="btn btn-primary" >ارسال المعلومات </button>
+
+
+            </form>
+</div>
+
+
+
+
+
+
+    <form action="index.php" method="POST">
+<input type="text" name="firstname" id="firstname" placeholder="الاسم الاول">
+<br>
+<input type="text" name="lastname" id="lastname"  placeholder="الاسم الاخير ">
+<br>
+<input type="text" name="email" id="email"  placeholder="البريد الالكتروني">
+<input type="submit" name="submit" value="ارسال">
+
+
+    </form>
+  
+<?php foreach($users as $user): ?>
+    <h3>
+        <?php echo htmlspecialchars($user['firstname']) . ' ' . htmlspecialchars($user['lastname']); ?>
+        <br>
+        <?php echo htmlspecialchars($user['email']); ?>
+    </h3>
+<?php endforeach; ?>
+<?php include_once './parts/footer.php'; ?>
